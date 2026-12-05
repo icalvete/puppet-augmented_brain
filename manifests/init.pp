@@ -1,9 +1,9 @@
-# @summary What a Linux machine without a desktop needs, as root, to run augmented brain
-#   for one user: a keychain, the GitHub and GitLab CLIs, Tailscale and services that
-#   outlive a logout.
+# @summary What a Linux machine without a desktop needs to run augmented brain for one
+#   user: a keychain, the GitHub and GitLab CLIs, Tailscale, services that outlive a
+#   logout, and the first install of Claude Code and augmented brain.
 #
-# Only what needs root. augmented brain and Claude Code are installed by the user, in
-# their home, and update themselves: this class does not touch them.
+# Claude Code and augmented brain go in the user's home, installed once as that user;
+# they update themselves afterwards, so this class pins no version of them.
 #
 # Only core resource types (package, file, exec, service), plus ensure_packages and
 # ensure_resource from stdlib.
@@ -24,6 +24,12 @@
 # @param glab_sha256
 #   The sha256 of glab_<version>_linux_<arch>.deb, from the release's checksums.txt. Change
 #   it together with glab_version. The default is the amd64 one; arm64 must set its own.
+# @param claude_code
+#   Install Claude Code in the user's home (~/.local/bin/claude) with its own installer,
+#   once. Signing in is left to the user.
+# @param program
+#   Install the augmented brain program in the user's home (~/.local/bin/augmented-brain)
+#   with its installer, once, without setting it up: no space is created.
 # @param tailscale
 #   Install Tailscale from its own apt repository and keep tailscaled running. Joining
 #   the tailnet (tailscale up) is left to a person.
@@ -42,6 +48,8 @@ class augmented_brain (
   Boolean   $glab         = true,
   String[1] $glab_version = '1.135.0',
   String[1] $glab_sha256  = 'e2eba0ce951b1cdf96b7f7b5a81a6048df38f7ee9b62013c771cfbf9c8302a05',
+  Boolean   $claude_code  = true,
+  Boolean   $program      = true,
   Boolean   $tailscale    = true,
   Boolean   $linger       = true,
 ) {
@@ -69,6 +77,15 @@ class augmented_brain (
 
   if $tailscale {
     contain augmented_brain::tailscale
+  }
+
+  if $claude_code or $program {
+    class { 'augmented_brain::programs':
+      user        => $user,
+      claude_code => $claude_code,
+      program     => $program,
+    }
+    contain augmented_brain::programs
   }
 
   if $linger {

@@ -4,8 +4,9 @@ What a Linux machine without a desktop needs, as root, to run
 [augmented brain](https://github.com/icalvete/augmented-brain) for one user: a keychain,
 the GitHub and GitLab CLIs, Tailscale, and services that keep running without a login.
 
-It does only the part that needs root. augmented brain and Claude Code are installed by
-the user, in their home, and update themselves; this module never touches them.
+It also installs Claude Code and the augmented brain program in the user's home, once, as
+that user and with their own installers. Both update themselves afterwards, so the module
+pins no version of them; if the machine is rebuilt, they come back on the next run.
 
 ## What it does
 
@@ -17,12 +18,17 @@ the user, in their home, and update themselves; this module never touches them.
 | `glab` | `true` | The GitLab CLI, from the `.deb` of one of its releases, checked by sha256 (GitLab has no apt repository, and the distribution's package is far behind). |
 | `glab_version` | `1.135.0` | The glab release. |
 | `glab_sha256` | the amd64 `.deb` of `1.135.0` | Its sha256, from the release's `checksums.txt`. Change it with `glab_version`; arm64 sets its own. |
+| `claude_code` | `true` | Claude Code in `~/.local/bin/claude`, with its own installer, once. Signing in is left to the user. |
+| `program` | `true` | The augmented brain program in `~/.local/bin/augmented-brain`, with its installer, once, without setting it up (`AB_NO_INIT=1`): no space is created. |
 | `tailscale` | `true` | Tailscale from its own apt repository, with `tailscaled` running. |
 | `linger` | `true` | systemd's linger for the user: their services start at boot, without a login. |
 
 It also makes sure `git`, `curl` and `ca-certificates` are there.
 
 ## What it leaves to a person
+
+- **Signing in to Claude Code**, and setting up augmented brain: `augmented-brain init`
+  for a new space, or a restore from a backup.
 
 - **Joining the tailnet:** `sudo tailscale up`, then turn off key expiry for the machine
   in the Tailscale admin console, or it drops off the tailnet after 180 days.
