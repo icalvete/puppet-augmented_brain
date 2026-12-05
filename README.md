@@ -41,7 +41,7 @@ node 'dev01.example.com' {
 ## Requirements
 
 - Ubuntu 26.04 (tested) or another Debian-family release that Tailscale publishes.
-- Puppet or OpenVox 7 or 8.
+- Puppet or OpenVox 6 to 8 (a Puppet 6 server compiling for an OpenVox 8 agent works).
 - `puppetlabs/stdlib` (for `ensure_packages`, so it does not clash with other modules
   that install `git` or `curl`).
 
