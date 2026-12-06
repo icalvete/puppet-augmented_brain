@@ -1,14 +1,46 @@
+<p align="center">
+  <a href="https://icalvete.github.io/augmented-brain/"><img alt="augmented brain" src="https://icalvete.github.io/augmented-brain/img/logo.svg" width="120"></a>
+</p>
+
 # puppet-augmented_brain
 
 What a Linux machine without a desktop needs, as root, to run
 [augmented brain](https://github.com/icalvete/augmented-brain) for one user: a keychain,
 the GitHub and GitLab CLIs, Tailscale, and services that keep running without a login.
 
-It also installs Claude Code and the augmented brain program in the user's home, once, as
-that user and with their own installers. Both update themselves afterwards, so the module
-pins no version of them; if the machine is rebuilt, they come back on the next run.
+## What augmented brain is
+
+[augmented brain](https://icalvete.github.io/augmented-brain/) gives an AI assistant
+(Claude Code) memory, a method and a guard. Your tasks, areas, people and rules are
+Markdown files that belong to you, backed up to your own git. The assistant loads them
+at the start of every session, so it remembers where you left off. It works through
+tasks in phases, and asks before anything risky: a push, root, production, a secret.
+
+On a server it is always on: you work with it from Claude Desktop on your laptop, or
+from your phone, and see everything at a glance in its panel.
+
+<p align="center">
+  <a href="https://icalvete.github.io/augmented-brain/guide/panel.html"><img alt="The panel of augmented brain: today at a glance" src="https://icalvete.github.io/augmented-brain/img/panel-today.en.webp" width="720"></a>
+</p>
+
+<p align="center">
+  <a href="https://icalvete.github.io/augmented-brain/guide/how-it-works.html"><img alt="How augmented brain works: your notes, the program and Claude Code" src="https://icalvete.github.io/augmented-brain/img/how-layers.en.svg" width="720"></a>
+</p>
+
+- [Website](https://icalvete.github.io/augmented-brain/) ·
+  [Documentation](https://icalvete.github.io/augmented-brain/guide/) ·
+  [Source](https://github.com/icalvete/augmented-brain)
+- **The guide for this module:**
+  [On a server managed by Puppet](https://icalvete.github.io/augmented-brain/guide/puppet.html)
+  ([en español](https://icalvete.github.io/augmented-brain/guide/puppet.es.html)), with a
+  full example of a VPS you work on from your laptop.
 
 ## What it does
+
+Besides what needs root, it installs Claude Code and the augmented brain program in the
+user's home, once, as that user and with their own installers. Both update themselves
+afterwards, so the module pins no version of them; if the machine is rebuilt, they come
+back on the next run.
 
 | Parameter | Default | What |
 |---|---|---|
